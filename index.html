@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link na Bio – [NOME DO CLIENTE]</title>
+  <meta name="description" content="[DESCRIÇÃO DO CLIENTE]" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS DE PERSONALIZAÇÃO – edite aqui para cada cliente
+    ============================================================ */
+    :root {
+      --cor-primaria:    #1a1a1a;   /* cor dos botões */
+      --cor-secundaria:  #c9a84c;   /* cor dourada / destaque */
+      --cor-texto:       #1a1a1a;   /* texto geral */
+      --cor-fundo:       #ffffff;   /* fundo da página */
+      --cor-botao-texto: #ffffff;   /* texto dentro dos botões */
+      --fonte-titulo:    'Playfair Display', serif;
+      --fonte-corpo:     'Inter', sans-serif;
+      --raio-botao:      12px;      /* arredondamento dos botões */
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--fonte-corpo);
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px 48px;
+    }
+
+    /* ============================================================
+       CONTAINER PRINCIPAL
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ============================================================
+       HANDLE INSTAGRAM
+    ============================================================ */
+    .instagram-handle {
+      font-family: var(--fonte-corpo);
+      font-size: 14px;
+      font-weight: 500;
+      color: #555;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================================
+       IMAGEM DE CAPA
+    ============================================================ */
+    .cover-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+
+    /* Sombra decorativa (efeito do original) */
+    .cover-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: -28px;
+      width: 55%;
+      height: 65%;
+      background: var(--cor-primaria);
+      border-radius: 6px;
+      z-index: 0;
+    }
+    .cover-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 30px;
+      right: -28px;
+      width: 55%;
+      height: 65%;
+      background: var(--cor-primaria);
+      border-radius: 6px;
+      z-index: 0;
+    }
+
+    .cover-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+    }
+
+    /* ============================================================
+       TEXTOS DE IDENTIFICAÇÃO
+    ============================================================ */
+    .location {
+      font-family: var(--fonte-titulo);
+      font-size: 16px;
+      font-weight: 400;
+      text-align: center;
+      color: var(--cor-texto);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .brand-name {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 700;
+      text-align: center;
+      color: var(--cor-texto);
+      margin-bottom: 20px;
+    }
+
+    /* ============================================================
+       LOGOTIPO
+    ============================================================ */
+    .logo-wrapper {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ============================================================
+       TAGLINE
+    ============================================================ */
+    .tagline {
+      font-family: var(--fonte-corpo);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #666;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    /* ============================================================
+       GRADE DE BOTÕES
+    ============================================================ */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    /* Botão individual */
+    .btn-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px 12px;
+      background-color: var(--cor-primaria);
+      color: var(--cor-botao-texto);
+      text-decoration: none;
+      border-radius: var(--raio-botao);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+      min-height: 110px;
+    }
+
+    .btn-link:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    .btn-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Ícone SVG dentro do botão */
+    .btn-link svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--cor-botao-texto);
+      flex-shrink: 0;
+    }
+
+    /* Variante de destaque (ex: evento especial) */
+    .btn-link.destaque {
+      background-color: var(--cor-secundaria);
+      color: #fff;
+    }
+    .btn-link.destaque svg { fill: #fff; }
+
+    /* ============================================================
+       RODAPÉ
+    ============================================================ */
+    .footer {
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+    }
+
+    /* ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+    ============================================================ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 9999;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: #fff;
+    }
+
+    /* ============================================================
+       RESPONSIVO (mobile first já está ok; ajuste para desktop)
+    ============================================================ */
+    @media (max-width: 360px) {
+      .btn-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ① HANDLE INSTAGRAM -->
+    <p class="instagram-handle">@handle_do_cliente</p>
+
+    <!-- ② IMAGEM DE CAPA -->
+    <div class="cover-wrapper">
+      <img
+        class="cover-img"
+        src="URL_DA_IMAGEM_DE_CAPA.jpg"
+        alt="Foto do estabelecimento"
+      />
+    </div>
+
+    <!-- ③ LOCALIZAÇÃO + NOME -->
+    <p class="location">
+      Tipo do Estabelecimento – Bairro<br>
+      Cidade, Estado
+    </p>
+    <h1 class="brand-name">Nome do Cliente</h1>
+
+    <!-- ④ LOGOTIPO (opcional – remova se não houver) -->
+    <div class="logo-wrapper">
+      <img src="URL_DO_LOGO.png" alt="Logotipo" />
+    </div>
+
+    <!-- ⑤ TAGLINE -->
+    <p class="tagline">Slogan ou prêmio do estabelecimento</p>
+
+    <!-- ⑥ GRADE DE BOTÕES -->
+    <nav class="btn-grid" aria-label="Links rápidos">
+
+      <!-- Botão 1: Evento especial / destaque (classe "destaque" = cor diferente) -->
+      <a class="btn-link destaque" href="URL_EVENTO" target="_blank" rel="noopener">
+        <!-- Ícone: calendário -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+        </svg>
+        Evento<br>Especial
+      </a>
+
+      <!-- Botão 2: Reservas (WhatsApp) -->
+      <a class="btn-link" href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%2C+gostaria+de+fazer+uma+reserva" target="_blank" rel="noopener">
+        <!-- Ícone: WhatsApp -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Reservas
+      </a>
+
+      <!-- Botão 3: Google Maps -->
+      <a class="btn-link" href="URL_GOOGLE_MAPS" target="_blank" rel="noopener">
+        <!-- Ícone: localização -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        Google Maps
+      </a>
+
+      <!-- Botão 4: Fotos / Galeria -->
+      <a class="btn-link" href="URL_GALERIA" target="_blank" rel="noopener">
+        <!-- Ícone: imagem -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+        </svg>
+        Fotos
+      </a>
+
+      <!-- Botão 5: Site -->
+      <a class="btn-link" href="URL_DO_SITE" target="_blank" rel="noopener">
+        <!-- Ícone: tela/dispositivos -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6zm6 14v-2h4v2h-4z"/>
+        </svg>
+        Site
+      </a>
+
+      <!-- Botão 6: TripAdvisor / Avaliações / Cardápio (personalizável) -->
+      <a class="btn-link" href="URL_TRIPADVISOR" target="_blank" rel="noopener">
+        <!-- Ícone: estrela/avaliação -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        TripAdvisor
+      </a>
+
+    </nav>
+
+    <!-- ⑦ RODAPÉ -->
+    <footer class="footer">
+      &copy; <span id="ano"></span> Nome do Cliente
+    </footer>
+
+  </div>
+
+  <!-- ⑧ BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
+    target="_blank"
+    rel="noopener"
+    aria-label="Fale conosco pelo WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
